@@ -1,29 +1,29 @@
 name: Build PANDA Launcher
 
-on:
-workflow_dispatch:
-push:
-branches: [ "main" ]
+'on':
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
-build:
-runs-on: windows-latest
+  build:
+    runs-on: windows-latest
 
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-steps:
-  - name: Download source
-    uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
 
-  - name: Install .NET
-    uses: actions/setup-dotnet@v4
-    with:
-      dotnet-version: 8.0.x
+      - name: Build EXE
+        run: dotnet publish PANDA.Launcher.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 
-  - name: Build PANDA EXE
-    run: dotnet publish PANDA.Launcher.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
-
-  - name: Save EXE
-    uses: actions/upload-artifact@v4
-    with:
-      name: PANDA-Launcher
-      path: publish/PANDA-Launcher.exe
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PANDA-Launcher
+          path: publish/PANDA-Launcher.exe
