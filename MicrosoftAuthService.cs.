@@ -11,11 +11,6 @@ public class MicrosoftAuthService
 
     public async Task<MSession> LoginAsync()
     {
-        return await loginHandler.Authenticate();
-    }
-
-    public async Task LogoutAsync()
-    {
-        await loginHandler.SignoutWithBrowser();
+        return await loginHandler.AuthenticateInteractively();
     }
 }
