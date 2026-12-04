@@ -1,4 +1,3 @@
-using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using CmlLib.Core;
@@ -17,9 +16,6 @@ public class LauncherService
         MSession session,
         int ramMb)
     {
-        if (session == null)
-            throw new ArgumentNullException(nameof(session));
-
         await launcher.InstallAsync(version);
 
         var options = new MLaunchOption
@@ -29,9 +25,9 @@ public class LauncherService
             MinimumRamMb = 1024
         };
 
-        Process game = await launcher.BuildProcessAsync(
+        var process = await launcher.BuildProcessAsync(
             version, options);
 
-        game.Start();
+        process.Start();
     }
 }
